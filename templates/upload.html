@@ -1,147 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <title>PDF Tools</title>
 </head>
-<body>
 
-<div class="container my-5">
-    <div class="row">
+<style>
+    .card {
+        width: 300px;
+        height: 200px;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        transition: all 0.5s ease;
+    }
 
-        <!-- Heading -->
-        <div class="col-md-12 text-center mb-5">
-            <h1>PDF Tools</h1>
-            <hr>
-        </div>
+    .card h2 {
+        color: #0ff;
+        font-size: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(0deg,
+                transparent,
+                transparent 30%,
+                rgba(0, 255, 255, 0.3));
+        transform: rotate(-45deg);
+        transition: all 0.5s ease;
+        opacity: 0;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+
+    .card:hover::before {
+        opacity: 1;
+        transform: rotate(-45deg) translateY(100%);
+    }
+</style>
 
 
-        <!-- Reorder PDF -->
-        <div class="col-md-3 mt-5">
-            <div class="card m-1 p-3 shadow-lg">
-                <form action="/reorder-pdf/" method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <h5 class="card-title mb-3">Reorder PDF</h5>
+<body style="background-color: whitesmoke">
 
-                    <div class="mb-3">
-                        <label class="form-label">Select PDF File:</label>
-                        <input type="file" class="form-control" name="pdf_or_image" required>
-                    </div>
+    <div class="container my-4">
+        <div class="row">
 
-                    <button type="submit" class="btn btn-primary w-100">Upload & Reorder Pages</button>
-                </form>
+            <!-- Heading -->
+            <div class="col-md-12 text-center">
+                <h1><i class="bi bi-file-earmark-pdf-fill" style="color: red"></i> PDF TOOLS <i class="bi bi-tools"
+                        style="color: brown"></i>
+                </h1>
+                <hr>
             </div>
-        </div>
 
-        <!-- Merge PDFs -->
-        <div class="col-md-3 mt-5">
-            <div class="card m-1 p-3 shadow-lg">
-                <form action="/merge-pdfs/" method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <h5 class="card-title mb-3">Merge PDFs</h5>
 
-                    <div class="mb-3">
-                        <label class="form-label">Select PDF Files:</label>
-                        <input type="file" class="form-control" name="pdfs" multiple required>
-                    </div>
+            <!-- Reorder PDF -->
+            <div class="col-md-3 mt-5">
+                <div class="card m-1 p-4 shadow-lg">
+                    <form action="/reorder-pdf/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h5 class="card-title mb-3"><i class="bi bi-stack" style="color: red"></i> Reorder PDF</h5>
 
-                    <button type="submit" class="btn btn-primary w-100">Merge PDFs</button>
-                </form>
+                        <div class="mb-3">
+                            <label class="form-label">Select PDF File:</label>
+                            <input type="file" class="form-control" name="pdf_or_image" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Upload & Reorder Pages</button>
+                    </form>
+                </div>
             </div>
-        </div>
 
-        <!-- Images → PDF -->
-        <div class="col-md-3 mt-5">
-            <div class="card m-1 p-3 shadow-lg">
-                <form action="/images-to-pdf/" method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <h5 class="card-title mb-3">Images → PDF</h5>
+            <!-- Merge PDFs -->
+            <div class="col-md-3 mt-5">
+                <div class="card m-1 p-4 shadow-lg">
+                    <form action="/merge-pdfs/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h5 class="card-title mb-3"><i class="bi bi-intersect" style="color: red"></i> Merge PDFs</h5>
 
-                    <div class="mb-3">
-                        <label class="form-label">Select Image Files:</label>
-                        <input type="file" class="form-control" name="images" multiple required>
-                    </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select PDF Files:</label>
+                            <input type="file" class="form-control" name="pdfs" multiple required>
+                        </div>
 
-                    <button type="submit" class="btn btn-primary w-100">Convert to PDF</button>
-                </form>
+                        <button type="submit" class="btn btn-success w-100">Merge PDFs</button>
+                    </form>
+                </div>
             </div>
-        </div>
 
-        <!-- PDF → Images -->
-        <div class="col-md-3 mt-5">
-            <div class="card m-1 p-3 shadow-lg">
-                <form action="/pdf-to-images/" method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <h5 class="card-title mb-3">PDF → Images</h5>
+            <!-- Images → PDF -->
+            <div class="col-md-3 mt-5">
+                <div class="card m-1 p-4 shadow-lg">
+                    <form action="/images-to-pdf/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h5 class="card-title mb-3"><i class="bi bi-image-fill" style="color: blueviolet"></i> Images →
+                            <i class="bi bi-filetype-pdf" style="color: red"></i> PDF
+                        </h5>
 
-                    <div class="mb-3">
-                        <label class="form-label">Select PDF File:</label>
-                        <input type="file" class="form-control" name="pdf_or_image" required>
-                    </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Image Files:</label>
+                            <input type="file" class="form-control" name="images" multiple required>
+                        </div>
 
-                    <button type="submit" class="btn btn-primary w-100">Convert to Images</button>
-                </form>
+                        <button type="submit" class="btn btn-success w-100">Convert to PDF</button>
+                    </form>
+                </div>
             </div>
-        </div>
 
+            <!-- PDF → Images -->
+            <div class="col-md-3 mt-5">
+                <div class="card m-1 p-4 shadow-lg">
+                    <form action="/pdf-to-images/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h5 class="card-title mb-3"><i class="bi bi-filetype-pdf" style="color: red"></i> PDF → <i
+                                class="bi bi-image-fill" style="color: blueviolet"></i> Images</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Select PDF File:</label>
+                            <input type="file" class="form-control" name="pdf_or_image" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Convert to Images</button>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- PDF → Word -->
+            <div class="col-md-3 mt-5">
+                <div class="card m-1 p-4 shadow-lg">
+                    <form action="/pdf_to_word/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h5 class="card-title mb-3"><i class="bi bi-filetype-pdf" style="color: red"></i> PDF → <i
+                                class="bi bi-file-earmark-word-fill" style="color: dodgerblue"></i> Word</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Select PDF File:</label>
+                            <input type="file" class="form-control" name="pdf_file" accept=".pdf" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Convert to Word</button>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Image → Word -->
+            <div class="col-md-3 mt-5">
+                <div class="card m-1 p-4 shadow-lg">
+                    <form action="/image-to-word/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h5 class="card-title mb-3"><i class="bi bi-image-fill" style="color: blueviolet"></i> Image →
+                            <i class="bi bi-file-earmark-word-fill" style="color: dodgerblue"></i> Word
+                        </h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Select Image File:</label>
+                            <input type="file" class="form-control" name="image_file" accept=".jpg,.jpeg,.png" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Convert to Word</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Split PDF -->
+            <div class="col-md-3 mt-5">
+                <div class="card m-1 p-4 shadow-lg">
+                    <form action="/split-pdf/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h5 class="card-title mb-3"><i class="bi bi-scissors" style="color: orange"></i> Split PDF</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Select PDF File:</label>
+                            <input type="file" class="form-control" name="pdf_file" accept=".pdf" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Upload & Configure</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit PDF Text -->
+            <div class="col-md-3 mt-5">
+                <div class="card m-1 p-4 shadow-lg">
+                    <form action="/edit-pdf/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h5 class="card-title mb-3"><i class="bi bi-pencil-square" style="color: green"></i> Edit PDF
+                            Text</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Select PDF File:</label>
+                            <input type="file" class="form-control" name="pdf_file" accept=".pdf" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Upload & Edit</button>
+                    </form>
+                </div>
+            </div>
+
+
+        </div>
     </div>
-</div>
 
 
-<div class="container" style="margin-top: 12%">
-    <!-- Footer Top -->
-    <div class="row justify-content-center mt-5">
-        <div class="col-lg-12">
-            <hr>
-            <div class="footer-top d-flex flex-column align-items-center mt-3">
-                <div class="footer-logo text-center">
-                    <a href="/">
-                        <img src="https://bhyeanhasan.github.io/img/bh_logo.png" alt="Logo" style="height: 50px;">
-                    </a>
-                    <h4 class="pt-2">Thanks for Visiting</h4>
+    <div class="container" style="margin-top: 3%">
+        <!-- Footer Top -->
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-12">
+                <hr>
+                <div class="footer-top d-flex flex-column align-items-center mt-3">
+                    <div class="footer-logo text-center">
+                        <a href="/">
+                            <img src="https://bhyeanhasan.github.io/img/bh_logo.png" alt="Logo" style="height: 45px;">
+                        </a>
+                        <h6 class="pt-1">Thanks for Visiting</h6>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Footer Bottom -->
-    <div class="row justify-content-center footer-bottom">
-        <div class="col-lg-8 col-sm-12 text-center">
-            <p>
-                &copy; <span id="currentYear"></span> All rights reserved
-                <br>
-                <a href="https://bhyeanhasan.github.io/" target="_blank" rel="noopener noreferrer">
-                    Md. Babul Hasan (Noyon)
-                </a>
-                {% if request.user.is_staff %}
-                    <div class="text-center my-4">
-                        <form action="{% url 'clear_media' %}" method="post">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-danger"
-                                    onclick="return confirm('Are you sure? This will delete all files!');">
-                                Delete All Files & Uploads Folder
-                            </button>
-                        </form>
-                    </div>
+        <!-- Footer Bottom -->
+        <div class="row justify-content-center footer-bottom">
+            <div class="col-lg-8 col-sm-12 text-center">
+                <p>
+                    <a href="https://bhyeanhasan.github.io/" target="_blank" rel="noopener noreferrer">
+                        Md. Babul Hasan (Noyon)
+                    </a>
+                    {% if request.user.is_staff %}
+                <div class="text-center my-4">
+                    <form action="{% url 'clear_media' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Are you sure? This will delete all files!');">
+                            Delete All Files & Uploads Folder
+                        </button>
+                    </form>
+                </div>
                 {% endif %}
-            </p>
+                </p>
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-    // Set current year dynamically
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
-</script>
+    <script>
+        // Set current year dynamically
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
         crossorigin="anonymous"></script>
 </body>
+
 </html>

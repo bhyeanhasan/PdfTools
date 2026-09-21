@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Split PDF Pages</title>
+    <style>
+        #pages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .page {
+            width: 150px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            text-align: center;
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .page img {
+            width: 100%;
+            height: auto;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 5px;
+        }
+
+        .page p {
+            margin: 0;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body style="background-color: whitesmoke;">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center mt-4 mb-3">
+                <h1><i class="bi bi-scissors" style="color: orange"></i> Split PDF Pages</h1>
+                <p class="text-muted">Review your pages below and specify how you want to split them.</p>
+                <hr>
+            </div>
+
+            <div class="col-md-12">
+                <form method="post" action="{% url 'split_pdf_generate' %}">
+                    {% csrf_token %}
+
+                    <div class="card p-4 shadow-sm mb-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Page Ranges:</label>
+                            <input type="text" class="form-control" name="page_ranges" placeholder="e.g. 1-3, 5, 7-10">
+                            <div class="form-text">
+                                Enter ranges separated by commas. Example: <b>1-3</b> (for pages 1 to 3), <b>5</b> (for
+                                page 5 alone).
+                                Leave empty to split every page into a separate file.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pages" class="mb-5">
+                        {% for page in pages %}
+                        <div class="page">
+                            <img src="/media/{{ page }}" alt="Page {{ forloop.counter }}">
+                            <p>Page {{ forloop.counter }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="text-center fixed-bottom bg-white p-3 shadow-lg border-top">
+                        <button class="btn btn-success btn-lg px-5" type="submit">
+                            <i class="bi bi-download"></i> Split & Download
+                        </button>
+                        <a href="/" class="btn btn-secondary btn-lg px-5 ms-2">Cancel</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
